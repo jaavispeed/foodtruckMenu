@@ -18,18 +18,26 @@ const FOOD_TRUCK_DATA = {
     footerClaim: "¡El mejor sabor para calmar tu bajón!"
   },
 
+  specialty: {
+    id: "especialidad-los-tios",
+    badge: "Especialidad de la Casa",
+    name: "Churrasco Los Tíos",
+    description: "Mezcla de churrasco de vacuno con lomito de cerdo italiano.",
+    price: 7000
+  },
+
   promotions: [
     {
       id: "promo-1",
       name: "Promo 1",
       description: "2 Completos + Bebida en lata",
-      price: 6000
+      price: 6500
     },
     {
       id: "promo-2",
       name: "Promo 2",
       description: "2 Churrascos + Bebida en lata",
-      price: 10000
+      price: 11000
     }
   ],
 
@@ -47,17 +55,22 @@ const FOOD_TRUCK_DATA = {
         {
           name: "Completo",
           price: 5500,
-          description: "Chucrut, Americana, Tomate natural, Mayonesa"
+          description: "Chucrut, americana, tomate, mayonesa"
+        },
+        {
+          name: "Italiano",
+          price: 5500,
+          description: "Tomate, palta, mayonesa"
         },
         {
           name: "Dinámico",
           price: 6000,
-          description: "Chucrut, Americana, Palta suave, Tomate, Mayonesa"
+          description: "Chucrut, americana, palta, tomate, mayonesa"
         },
         {
           name: "Chacarero",
-          price: 5500,
-          description: "Tomate, Poroto Verde tierno, Ají verde, Mayonesa"
+          price: 6000,
+          description: "Tomate, poroto verde, ají, mayonesa"
         }
       ]
     },
@@ -68,23 +81,18 @@ const FOOD_TRUCK_DATA = {
       items: [
         {
           name: "Completo",
-          price: 3100,
-          description: "Chucrut, Americana, Tomate natural, Mayonesa"
+          price: 3600,
+          description: "Chucrut, americana, tomate, mayonesa"
         },
         {
           name: "Italiano",
-          price: 3600,
-          description: "Tomate en cubos, Palta cremosa, Mayonesa"
+          price: 3800,
+          description: "Tomate, palta, mayonesa"
         },
         {
           name: "Dinámico",
-          price: 4100,
-          description: "Chucrut, Americana, Palta suave, Tomate, Mayonesa"
-        },
-        {
-          name: "Chacarero",
-          price: 4100,
-          description: "Tomate fresco, Poroto Verde, Ají verde, Mayonesa"
+          price: 4000,
+          description: "Chucrut, americana, palta, tomate, mayonesa"
         }
       ]
     },
@@ -94,19 +102,19 @@ const FOOD_TRUCK_DATA = {
       icon: "fas fa-hotdog",
       items: [
         {
-          name: "Completa",
+          name: "Completo",
           price: 2600,
-          description: "Chucrut, Americana, Tomate natural, Mayonesa"
+          description: "Chucrut, americana, tomate, mayonesa"
         },
         {
-          name: "Italiana",
+          name: "Italiano",
           price: 2800,
-          description: "Tomate, Palta fresca, Mayonesa"
+          description: "Tomate, palta, mayonesa"
         },
         {
-          name: "Dinámica",
-          price: 2800,
-          description: "Chucrut, Americana, Palta, Tomate, Mayonesa"
+          name: "Dinámico",
+          price: 3000,
+          description: "Chucrut, americana, palta, tomate, mayonesa"
         }
       ]
     },
@@ -139,17 +147,17 @@ const FOOD_TRUCK_DATA = {
       items: [
         {
           name: "Pequeña",
-          price: 3000,
+          price: 3500,
           description: "Papas fritas con vienesas en rodajas"
         },
         {
           name: "Mediana",
-          price: 4000,
+          price: 4500,
           description: "La combinación clásica para matar el bajón"
         },
         {
           name: "Grande",
-          price: 5000,
+          price: 5500,
           description: "Bandeja familiar cargada de sabor"
         }
       ]
@@ -161,53 +169,60 @@ const FOOD_TRUCK_DATA = {
       items: [
         {
           name: "Pequeña",
-          price: 3500,
+          price: 4000,
           description: "Papas fritas con tierna carne sazonada"
         },
         {
           name: "Mediana",
-          price: 4500,
+          price: 5000,
           description: "Contundente porción de papas y carne caliente"
         },
         {
           name: "Grande",
-          price: 5500,
+          price: 6000,
           description: "La reina de la casa para los bajoneros de verdad"
         }
       ]
     },
     {
-      id: "acompanamientos",
-      name: "Acompañamientos y Bebidas",
-      shortName: "Acompañamientos",
+      id: "otros-frituras",
+      name: "Otros y Frituras",
+      shortName: "Otros y Frituras",
       icon: "fas fa-cookie-bite",
       isFullWidth: true,
       items: [
         {
-          name: "Empanada Mechada",
-          price: 2500,
+          name: "Sopaipillas",
+          price: 400,
+          unitSuffix: "c/u",
+          description: "Crujientes sopaipillas tradicionales"
+        },
+        {
+          name: "Empanada Frita de Carne Mechada",
+          price: 3000,
           description: "Frita al momento con jugosa carne mechada"
         },
         {
-          name: "Empanada Queso",
-          price: 2000,
+          name: "Empanada Frita de Queso",
+          price: 2500,
           description: "Rellena de queso caliente derretido"
+        },
+        {
+          name: "Nuggets",
+          price: 2500,
+          unitSuffix: "10 unidades",
+          description: "Crujientes nuggets dorados al momento"
+        },
+        {
+          name: "Arrollado Primavera",
+          price: 3000,
+          unitSuffix: "8 unidades",
+          description: "Crujientes arrollados primavera recién fritos"
         },
         {
           name: "Consomé",
           price: 1500,
           description: "Reconfortante caldo casero bien caliente"
-        },
-        {
-          name: "Sopaipillas",
-          price: 300,
-          unitSuffix: "c/u",
-          description: "Crujientes sopaipillas tradicionales"
-        },
-        {
-          name: "Bebida en Lata",
-          price: 1000,
-          description: "Variedad en lata 350cc bien helada"
         }
       ]
     }
