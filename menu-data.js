@@ -20,9 +20,10 @@ const FOOD_TRUCK_DATA = {
 
   specialty: {
     id: "especialidad-los-tios",
-    badge: "Especialidad de la Casa",
+    badge: "Especialidad de la Casa · Tamaño XL",
     name: "Churrasco Los Tíos",
-    description: "Mezcla de churrasco de vacuno con lomito de cerdo italiano.",
+    description: "Mezcla XL de Churrasco de vacuno con lomito de cerdo (Sándwich italiano) · Con doble carne de vacuno o extra lomito.",
+    highlights: ["Doble carne", "Vacuno + Lomito", "Sándwich italiano"],
     price: 7000
   },
 
@@ -44,7 +45,10 @@ const FOOD_TRUCK_DATA = {
   categories: [
     {
       id: "churrascos",
-      name: "Churrascos",
+      name: "Churrascos o Lomitos",
+      shortName: "Churrascos / Lomitos",
+      subtitle: "Elige tu base y agrega tus variedades favoritas",
+      variants: ["Churrasco", "Lomito"],
       icon: "fas fa-hamburger",
       items: [
         {

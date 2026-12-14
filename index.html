@@ -518,69 +518,105 @@
            ESPECIALIDAD DE LA CASA (SPOTLIGHT EDITORIAL)
            ---------------------------------------------------- */
         .specialty-card {
-            background: var(--bg-surface);
-            border: 1px solid rgba(217, 37, 45, 0.38);
+            background-color: var(--bg-surface);
+            background-image: radial-gradient(circle at 100% 0%, rgba(217, 37, 45, 0.12), transparent 55%);
+            border: 1px solid rgba(217, 37, 45, 0.48);
+            border-left: 4px solid var(--brand-red);
             border-radius: var(--radius-md);
-            padding: 22px 24px;
+            padding: 26px 28px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 24px;
             flex-wrap: wrap;
             transition: background-color var(--duration-fast) var(--ease-out),
                         border-color var(--duration-fast) var(--ease-out);
         }
 
         .specialty-card:hover {
-            background: var(--bg-elevated);
-            border-color: var(--brand-red);
+            background-color: var(--bg-elevated);
+            border-color: var(--brand-red-text);
         }
 
         .specialty-info {
             flex: 1;
-            min-width: 240px;
+            min-width: 250px;
         }
 
         .specialty-badge {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--brand-red-text);
-            background: var(--brand-red-subtle);
-            padding: 4px 10px;
+            color: #ffffff;
+            background: var(--brand-red);
+            padding: 5px 12px;
             border-radius: var(--radius-full);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .specialty-name {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(2rem, 4.5vw, 2.6rem);
+            font-size: clamp(2.4rem, 5.5vw, 3.2rem);
             letter-spacing: 0.03em;
-            line-height: 1;
+            line-height: 0.96;
             color: var(--text-primary);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .specialty-desc {
-            font-size: 0.94rem;
+            font-size: 0.98rem;
             color: var(--text-secondary);
-            max-width: 54ch;
+            max-width: 56ch;
+            line-height: 1.5;
+        }
+
+        .specialty-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .specialty-tag {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--brand-yellow-bright);
+            background: var(--brand-yellow-subtle);
+            border: 1px solid var(--brand-yellow-border);
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
         }
 
         .specialty-actions {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
             flex-shrink: 0;
         }
 
         .specialty-price {
-            font-size: 1.55rem;
+            font-size: 1.85rem;
             font-weight: 800;
             color: var(--brand-yellow-bright);
             font-variant-numeric: tabular-nums;
+        }
+
+        .specialty-card .btn-add-item {
+            min-height: 42px;
+            padding: 9px 18px;
+            font-size: 0.88rem;
+            background: var(--brand-red);
+            border-color: var(--brand-red);
+            color: #ffffff;
+        }
+
+        .specialty-card .btn-add-item:hover {
+            background: #b91c1c;
+            border-color: #b91c1c;
         }
 
         /* ----------------------------------------------------
@@ -761,6 +797,61 @@
             font-weight: 600;
             color: var(--text-muted);
             font-variant-numeric: tabular-nums;
+        }
+
+        .category-subtitle {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--brand-yellow-bright);
+            margin-top: 2px;
+            margin-bottom: 4px;
+        }
+
+        .variant-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 8px 0 6px;
+        }
+
+        .variant-segmented {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: var(--radius-full);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            gap: 2px;
+        }
+
+        .variant-btn {
+            min-height: 32px;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color var(--duration-fast) var(--ease-out),
+                        color var(--duration-fast) var(--ease-out),
+                        transform var(--duration-fast) var(--ease-out);
+        }
+
+        .variant-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .variant-btn:active {
+            transform: scale(0.96);
+        }
+
+        .variant-btn.active {
+            background: var(--brand-red);
+            color: #ffffff;
         }
 
         .menu-list {
@@ -1829,6 +1920,12 @@
             const { business, specialty, promotions, categories } = FOOD_TRUCK_DATA;
             const formatPrice = (val) => '$' + Number(val).toLocaleString('es-CL');
             const cart = {};
+            const selectedVariants = {};
+            categories.forEach(cat => {
+                if (Array.isArray(cat.variants) && cat.variants.length > 0) {
+                    selectedVariants[cat.id] = cat.variants[0];
+                }
+            });
 
             // Elementos DOM
             const logoEl = document.getElementById('hero-logo-img');
@@ -2012,12 +2109,17 @@
                         </button>
                     `;
 
+                const highlightsHtml = Array.isArray(specialty.highlights) && specialty.highlights.length > 0
+                    ? `<div class="specialty-highlights">${specialty.highlights.map(h => `<span class="specialty-tag">${h}</span>`).join('')}</div>`
+                    : '';
+
                 specialtyContainer.innerHTML = `
                     <article class="specialty-card animate-enter" style="--stagger: 0">
                         <div class="specialty-info">
-                            <span class="specialty-badge">${specialty.badge}</span>
+                            <span class="specialty-badge"><i class="fas fa-star" aria-hidden="true"></i> ${specialty.badge}</span>
                             <h2 id="title-specialty" class="specialty-name">${specialty.name}</h2>
                             <p class="specialty-desc">${specialty.description}</p>
+                            ${highlightsHtml}
                         </div>
                         <div class="specialty-actions">
                             <span class="specialty-price">${formatPrice(specialty.price)}</span>
@@ -2108,9 +2210,33 @@
 
                     const isFull = cat.isFullWidth ? ' span-full' : '';
                     const indexLabel = String(catIdx + 1).padStart(2, '0');
+                    const activeVariant = selectedVariants[cat.id] || '';
+
+                    const variantBarHtml = Array.isArray(cat.variants) && cat.variants.length > 0
+                        ? `
+                            <div class="variant-bar">
+                                <div class="variant-segmented" role="group" aria-label="Elegir tipo de carne para ${cat.name}">
+                                    ${cat.variants.map(v => `
+                                        <button
+                                            type="button"
+                                            class="variant-btn${v === activeVariant ? ' active' : ''}"
+                                            aria-pressed="${v === activeVariant ? 'true' : 'false'}"
+                                            onclick="selectCategoryVariant('${cat.id}', '${v}')"
+                                        >${v}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `
+                        : '';
 
                     const itemsHtml = filteredItems.map(item => {
-                        const itemId = `${cat.id}-${item.name.replace(/\s+/g, '-').toLowerCase()}`;
+                        const slugName = item.name.replace(/\s+/g, '-').toLowerCase();
+                        const itemId = activeVariant
+                            ? `${cat.id}-${activeVariant.toLowerCase()}-${slugName}`
+                            : `${cat.id}-${slugName}`;
+                        const displayCartName = activeVariant
+                            ? `${activeVariant} ${item.name}`
+                            : `${item.name} (${cat.name})`;
                         const unit = item.unitSuffix ? `<span class="item-unit">${item.unitSuffix}</span>` : '';
                         const desc = item.description ? `<p class="item-desc">${item.description}</p>` : '';
                         const qty = cart[itemId]?.qty || 0;
@@ -2118,13 +2244,13 @@
                         const controlHtml = qty > 0
                             ? `
                                 <div class="item-stepper">
-                                    <button type="button" class="stepper-btn" onclick="updateItemQuantity('${itemId}', -1)" aria-label="Quitar ${item.name}">−</button>
+                                    <button type="button" class="stepper-btn" onclick="updateItemQuantity('${itemId}', -1)" aria-label="Quitar ${displayCartName}">−</button>
                                     <span class="stepper-count">${qty}</span>
-                                    <button type="button" class="stepper-btn is-plus" onclick="updateItemQuantity('${itemId}', 1)" aria-label="Agregar ${item.name}">+</button>
+                                    <button type="button" class="stepper-btn is-plus" onclick="updateItemQuantity('${itemId}', 1)" aria-label="Agregar ${displayCartName}">+</button>
                                 </div>
                             `
                             : `
-                                <button type="button" class="btn-add-item" onclick="addItemToCart('${itemId}', '${item.name} (${cat.name})', ${item.price}, '${cat.name}')">
+                                <button type="button" class="btn-add-item" onclick="addItemToCart('${itemId}', '${displayCartName}', ${item.price}, '${cat.name}')" aria-label="Agregar ${displayCartName}">
                                     <i class="fas fa-plus" aria-hidden="true"></i> Agregar
                                 </button>
                             `;
@@ -2133,7 +2259,7 @@
                             <li class="menu-row">
                                 <div class="menu-row-info">
                                     <div class="menu-row-title-line">
-                                        <span class="item-name">${item.name}</span>
+                                        <span class="item-name">${activeVariant ? `${activeVariant} ${item.name}` : item.name}</span>
                                         ${unit}
                                     </div>
                                     ${desc}
@@ -2155,6 +2281,8 @@
                                 </div>
                                 <span class="category-count">${filteredItems.length} ${filteredItems.length === 1 ? 'opción' : 'opciones'}</span>
                             </header>
+                            ${cat.subtitle ? `<p class="category-subtitle">${cat.subtitle}</p>` : ''}
+                            ${variantBarHtml}
                             <ul class="menu-list">
                                 ${itemsHtml}
                             </ul>
@@ -2174,7 +2302,12 @@
                 }
             }
 
-            // 7. Acciones globales del carrito
+            // 7. Acciones globales del carrito y selector de variante
+            window.selectCategoryVariant = (catId, variant) => {
+                selectedVariants[catId] = variant;
+                applyFilterView(false);
+            };
+
             window.addItemToCart = (id, name, price, category) => {
                 if (!cart[id]) {
                     cart[id] = { id, name, price, qty: 1, category };
@@ -2382,13 +2515,18 @@
                     : `<div style="width:74px;height:74px;border-radius:50%;border:2px solid #f59e0b;background:#15181e;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fbbf24;letter-spacing:1px;flex-shrink:0;">BT</div>`;
 
                 const specialtyHtml = specialty ? `
-                    <div style="background:#15181e;border:1px solid rgba(217,37,45,0.45);border-radius:14px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;">
+                    <div style="background:#15181e;border:1px solid rgba(217,37,45,0.55);border-left:4px solid #d9252d;border-radius:14px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px;">
                         <div>
-                            <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#ef4444;background:rgba(217,37,45,0.14);padding:3px 9px;border-radius:999px;margin-bottom:6px;">${specialty.badge}</span>
-                            <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;letter-spacing:0.03em;color:#f8fafc;margin-bottom:4px;">${specialty.name}</div>
-                            <div style="font-size:12.5px;color:#cbd5e1;">${specialty.description}</div>
+                            <span style="display:inline-block;font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#ffffff;background:#d9252d;padding:4px 10px;border-radius:999px;margin-bottom:7px;">★ ${specialty.badge}</span>
+                            <div style="font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:0.98;letter-spacing:0.03em;color:#f8fafc;margin-bottom:5px;">${specialty.name}</div>
+                            <div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">${specialty.description}</div>
+                            ${Array.isArray(specialty.highlights) && specialty.highlights.length > 0 ? `
+                                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                                    ${specialty.highlights.map(h => `<span style="font-size:10px;font-weight:600;color:#fbbf24;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.28);padding:2px 8px;border-radius:999px;">${h}</span>`).join('')}
+                                </div>
+                            ` : ''}
                         </div>
-                        <div style="font-size:22px;font-weight:800;color:#fbbf24;font-variant-numeric:tabular-nums;white-space:nowrap;">${formatPrice(specialty.price)}</div>
+                        <div style="font-size:25px;font-weight:800;color:#fbbf24;font-variant-numeric:tabular-nums;white-space:nowrap;">${formatPrice(specialty.price)}</div>
                     </div>
                 ` : '';
 
@@ -2443,6 +2581,9 @@
                                 </div>
                                 <span style="font-size:10.5px;color:#94a3b8;">${cat.items.length} ${cat.items.length === 1 ? 'opción' : 'opciones'}</span>
                             </div>
+                            ${Array.isArray(cat.variants) && cat.variants.length > 0
+                                ? `<div style="font-size:11px;font-weight:600;color:#fbbf24;margin-bottom:4px;">Disponible en: ${cat.variants.join(' o ')}</div>`
+                                : (cat.subtitle ? `<div style="font-size:11px;font-weight:600;color:#fbbf24;margin-bottom:4px;">${cat.subtitle}</div>` : '')}
                             <div style="${listStyle}">
                                 ${itemsHtml}
                             </div>
